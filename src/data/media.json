@@ -1,0 +1,67 @@
+{
+  "fachada": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "aspect": 3,
+    "alt": "Fachada da Clínica Dentária Dr. Nuno Alves Pereira na Rua Cândido dos Reis, em Carcavelos.",
+    "lqip": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAgCdASoUAAcAPxFysVCsJqSisAgBgCIJZQCdAC5wgAD+4H1EbOmF8Zjt7cGTSIQcq9XlcAA="
+  },
+  "fachada-porta": {
+    "widths": [
+      640
+    ],
+    "aspect": 1.2963,
+    "alt": "Porta em vidro fosco da clínica, com o logótipo gravado.",
+    "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACQAwCdASoUAA8APxFysFCsJqSisAgBgCIJZwBTAAbabQkxsMdAAP5USta4dRpwzc6c+7dkYmC4bOmYgvpYV/4AAAA="
+  },
+  "corredor": {
+    "widths": [
+      640,
+      1024,
+      1600,
+      2200
+    ],
+    "aspect": 0.75,
+    "alt": "Corredor interior da clínica em direcção à sala de esterilização.",
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQBACdASoUABsAPxF4tFKsJyUisBgIAYAiCUAXqwuEtJui0dD7BP1lU0l+KFHRgAD+YHfiG3V+LasuOD7slCCpU9tOp+9upcjg+Hrfblcfnq4Q7m5jl1CcEQAAAA=="
+  },
+  "espera": {
+    "widths": [
+      640,
+      1024,
+      1600
+    ],
+    "aspect": 0.7978,
+    "alt": "Sala de espera da clínica, com vista para a entrada.",
+    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQBACdASoUABkAPxF4s1IsJySisBgIAYAiCWUAxvQRA8R2ZkTea50r2l2gAM4i72Y5IvCqrHF0AM+FlwIN8JtokjICpz6MyNIYMtw4o0k3IT44tN3cwz0WQzHaVEU+iFvy15BowAA="
+  },
+  "gabinete": {
+    "widths": [
+      640,
+      1024
+    ],
+    "aspect": 1.0648,
+    "alt": "Cadeira e equipamento no gabinete de tratamento.",
+    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwBACdASoUABMAPxF4sFIsJyQiqA1RgCIJZQC2FBEl/Lj4y7EVxPV/Fqz4pp54nGQA/tMwJ13ggVCO61ESovSlJGwYKoMLqMipnYa4Ics2AaxQAAA="
+  },
+  "retrato": {
+    "widths": [
+      280,
+      420
+    ],
+    "aspect": 0.8244,
+    "alt": "Dr. Nuno Alves Pereira, director clínico, na clínica em Carcavelos.",
+    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBQCdASoUABgAPwFkrFArJSQit/qoAWAgCWcAzYQbg3zWnz2JSCC7E0DRCS+YXLMAAP5XaZn81pSD/m3BYXwc+624YeH8JX69F0EL85IbJoeC4KJwAA=="
+  },
+  "instrumentos": {
+    "widths": [
+      640
+    ],
+    "aspect": 1.3478,
+    "alt": "Detalhe dos instrumentos rotativos e do candeeiro do gabinete.",
+    "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAwCdASoUAA8APxFysFAsJqSisAgBgCIJZQCdAB5eO9ueYN4k4AAA/fwyBypyP6aQu681So6ImBgxkfVXOIHAtgAAAA=="
+  }
+}

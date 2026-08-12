@@ -1,0 +1,226 @@
+.areas { background: var(--porcelain); }
+
+.areas__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  /* `stretch`, não `start`: uma coluna dimensionada ao conteúdo não deixa
+     percurso ao `position: sticky` e o painel não chega a fixar-se. */
+  align-items: stretch;
+}
+
+/* ── Lista editorial ─────────────────────────────────────────────── */
+.areas__list { border-top: 1px solid var(--rule); }
+
+.areas__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 clamp(0.75rem, 2vw, 1.5rem);
+  padding: clamp(0.85rem, 1.9vw, 1.35rem) 0;
+  border-bottom: 1px solid var(--rule);
+  cursor: default;
+  transition: padding-left var(--dur) var(--ease-reveal);
+}
+
+/* O deslocamento no hover é pequeno e amortecido — o suficiente para
+   confirmar a linha activa, não o suficiente para parecer um menu. */
+@media (hover: hover) {
+  .areas__row[data-active] { padding-left: clamp(0.5rem, 1.4vw, 1.1rem); }
+}
+
+.areas__code {
+  color: var(--ink-mute);
+  font-feature-settings: 'tnum' 1;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.areas__row[data-active] .areas__code { color: var(--signal); }
+
+.areas__name {
+  font-size: clamp(1.1rem, 0.95rem + 0.85vw, 1.75rem);
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+}
+
+.areas__meta {
+  grid-column: 2;
+  display: block;
+  margin-top: 0.3rem;
+  font-size: var(--fs-0);
+  color: var(--ink-mute);
+}
+
+/* Preço na linha: escondido em desktop (vive no numeral gigante),
+   presente em mobile onde não há hover nem coluna lateral. */
+.areas__price {
+  justify-self: end;
+  align-self: baseline;
+  font-size: var(--fs-1);
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.areas__from { color: var(--ink-mute); font-size: 0.8em; }
+.areas__unit { color: var(--ink-mute); font-size: 0.8em; margin-left: 0.15em; }
+
+/* Fio que se desenha por baixo da linha activa. */
+.areas__line {
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur) var(--ease-reveal);
+}
+.areas__row[data-active] .areas__line { transform: scaleX(1); }
+
+/* ── Painel do numeral ───────────────────────────────────────────── */
+.areas__panel { position: relative; height: 100%; }
+.areas__panel-inner {
+  position: sticky;
+  top: calc(var(--header-h) + clamp(1.5rem, 6vh, 3.5rem));
+  display: block;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  /* Contorno em fio, sem preenchimento nem raio: assim lê-se como painel de
+     instrumento e não como cartão — que é exactamente o que se quer evitar. */
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+
+/* A arcada encima o painel como diagrama, em vez de ficar por trás do
+   numeral — atrás de um número de 8 rem não se lia, era só ruído. */
+.areas__arch {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  margin-bottom: clamp(0.75rem, 2vw, 1.5rem);
+}
+.arch rect {
+  stroke: var(--ink);
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.28;
+  transition: opacity var(--dur-fast) var(--ease-out),
+              stroke var(--dur-fast) var(--ease-out);
+}
+.arch [data-on] rect {
+  stroke: var(--signal);
+  stroke-width: 1.6;
+  opacity: 1;
+}
+
+.areas__readout {
+  padding-top: clamp(0.75rem, 2vw, 1.25rem);
+  border-top: 1px solid var(--rule);
+}
+.areas__readout-code { color: var(--signal); display: block; margin-bottom: 0.6rem; }
+
+.areas__figure {
+  display: flex;
+  align-items: baseline;
+  gap: 0.12em;
+  font-family: var(--font-mono);
+  font-size: clamp(3rem, 0.5rem + 7vw, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-feature-settings: 'tnum' 1;
+}
+.areas__figure-num { font-variant-numeric: tabular-nums; }
+.areas__figure-cur { font-size: 0.42em; letter-spacing: 0; color: var(--ink-mute); }
+.areas__figure-from {
+  align-self: center;
+  font-size: 0.13em;
+  letter-spacing: var(--track-mono);
+  color: var(--ink-mute);
+  margin-right: 0.4em;
+}
+.areas__figure-unit {
+  align-self: flex-end;
+  font-size: 0.14em;
+  letter-spacing: var(--track-mono);
+  color: var(--ink-mute);
+  padding-bottom: 0.6em;
+}
+
+.areas__readout-name {
+  margin-top: 0.9rem;
+  font-size: var(--fs-2);
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+}
+.areas__readout-note {
+  margin-top: 0.55rem;
+  max-width: 30ch;
+  font-size: var(--fs-0);
+  line-height: 1.5;
+  color: var(--ink-mute);
+}
+
+/* ── Outras áreas ────────────────────────────────────────────────── */
+.areas__spec {
+  margin-top: var(--sp-4);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 3rem);
+}
+.areas__spec-title { color: var(--ink-mute); }
+.areas__spec-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem clamp(1.5rem, 4vw, 3.5rem);
+}
+.areas__spec-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.35rem);
+  letter-spacing: -0.015em;
+}
+.areas__spec-code { color: var(--signal); }
+
+.areas__disclaimer {
+  margin-top: var(--sp-4);
+  font-size: var(--fs-0);
+  color: var(--ink-mute);
+  max-width: 46ch;
+}
+
+/* ══ Mobile / tablet estreito ═════════════════════════════════════
+   O numeral fixo sai de cena. A lista vira uma tabela de preços legível,
+   com o valor alinhado à direita de cada linha — que é, afinal, a forma
+   mais directa de ler preços num telemóvel.                          */
+@media (max-width: 900px) {
+  .areas__grid { grid-template-columns: 1fr; }
+  .areas__row { grid-template-columns: 2.5rem minmax(0, 1fr) auto; }
+  .areas__spec { grid-template-columns: 1fr; gap: 1rem; }
+}
+
+/* Em mobile isto é, na prática, uma tabela de preços — e uma tabela lê-se
+   com o valor alinhado à direita, na mesma linha do nome. Empilhar o preço
+   por baixo duplicava a altura de cada linha sem ganhar legibilidade. */
+@media (max-width: 520px) {
+  .areas__row {
+    grid-template-columns: 1.9rem minmax(0, 1fr) auto;
+    column-gap: 0.6rem;
+    padding-block: 0.8rem;
+  }
+  /* Com a margem do cabeçalho reduzida, a régua da lista ficava a 28 px da
+     régua do cabeçalho e lia-se como uma linha vazia. O cabeçalho já fecha
+     o topo da tabela. */
+  .areas__list { border-top: 0; }
+  .areas__code { font-size: 0.6rem; }
+  .areas__name { font-size: 1.06rem; line-height: 1.25; }
+  /* "desde" e "/ arcada" mantêm-se: sem eles, 230 € lia-se como preço fixo
+     de uma prótese, o que é falso. Deixa-se antes quebrar em duas linhas. */
+  .areas__price {
+    font-size: 0.95rem;
+    align-self: start;
+    max-width: 7.5rem;
+    text-align: right;
+    white-space: normal;
+  }
+  .areas__meta { margin-top: 0.2rem; font-size: 0.8rem; }
+}

@@ -1,0 +1,166 @@
+.hero {
+  position: relative;
+  padding-top: calc(var(--header-h) + clamp(1.25rem, 4vh, 3rem));
+  padding-bottom: clamp(1.5rem, 3.5vh, 2.5rem);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Topo: sobrescrito + título ───────────────────────────────────── */
+.hero__top { flex: none; }
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ink-mute);
+  margin-bottom: clamp(1rem, 3vh, 2rem);
+}
+.hero__dot { color: var(--signal); }
+
+.hero__title {
+  font-size: clamp(3rem, 1.6rem + 5.4vw, 6.4rem);
+  line-height: 0.96;
+  margin-bottom: clamp(1.25rem, 3.5vh, 2.5rem);
+}
+.hero__title .mask + .mask { margin-top: -0.06em; }
+
+/* O «2000» em itálico é o único momento de itálico da página inteira.
+   Reserva-o para a única coisa que o site tem realmente de dizer. */
+.hero__title em {
+  font-style: italic;
+  /* Um fio de azul-sinal por baixo do número, à altura da base do texto. */
+  background-image: linear-gradient(var(--signal), var(--signal));
+  background-size: 100% 2px;
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  padding-inline: 0.02em;
+}
+
+/* ── Banda fotográfica em sangria total ──────────────────────────── */
+/* A banda ocupa a altura que sobra depois do título e do rodapé, e a
+   fotografia cobre-a. O rácio nativo 3:1 é o ideal, mas garantir que a
+   morada e o botão ficam acima da dobra vale mais do que preservá-lo ao
+   pixel — a fachada tem margem em cima e em baixo que aguenta o corte. */
+.hero__band {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: min(26svh, 21rem);
+  width: 100%;
+  clip-path: inset(0% 0% 0% 0%);
+  overflow: hidden;
+}
+
+/* Absoluta: a altura da banda passa a vir só do flex, nunca da imagem. */
+.hero__fig { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__fig--narrow { display: none; }
+
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Rodapé do hero: régua + metadados ───────────────────────────── */
+.hero__foot { flex: none; padding-top: clamp(1.25rem, 3.5vh, 2.25rem); }
+
+.hero__rule {
+  height: 1px;
+  background: var(--rule);
+  margin-bottom: clamp(1rem, 2.5vh, 1.75rem);
+}
+
+.hero__meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  gap: clamp(1rem, 3vw, 3rem);
+  align-items: start;
+}
+.hero__meta dt {
+  color: var(--ink-mute);
+  margin-bottom: 0.45rem;
+}
+.hero__meta dd {
+  margin: 0;
+  font-size: var(--fs-0);
+  line-height: 1.42;
+}
+.hero__meta-item--cta {
+  grid-column: 3;
+  justify-self: end;
+  align-self: end;
+}
+
+/* Contagem de anos: número em mono, tabular, com peso óptico. */
+.hero__years {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2);
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: -0.02em;
+}
+
+/* ── Indicador de scroll ─────────────────────────────────────────── */
+.hero__cue {
+  position: absolute;
+  right: var(--gutter);
+  top: 58%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  /* Sem mix-blend-mode: sobre a pedra clara da fachada o modo `difference`
+     dava um cinzento lamacento. A faixa por trás é sempre clara, portanto
+     tinta escura é a leitura correcta e previsível. */
+  color: color-mix(in oklab, var(--ink) 62%, transparent);
+  writing-mode: vertical-rl;
+  z-index: 3;
+}
+.hero__cue-track {
+  position: relative;
+  width: 1px;
+  height: 4.5rem;
+  background: var(--rule-strong);
+}
+.hero__cue-fill {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform-origin: top center;
+}
+
+/* ── Par de acções (telefone + WhatsApp) ─────────────────────────────── */
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* ══ Tablet ═══════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero__meta { grid-template-columns: 1fr 1fr; }
+  .hero__meta-item--cta {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+}
+
+/* ══ Mobile ═══════════════════════════════════════════════════════
+   Decisões próprias, não uma redução do desktop:
+   · a fotografia troca para o recorte vertical da porta — o panorâmico
+     3:1 num ecrã de 390px seria uma fita ilegível de 130px de altura;
+   · o indicador de scroll sai (não há rato, e ocupa margem preciosa);
+   · o CTA passa a ocupar a largura toda, ao alcance do polegar.        */
+@media (max-width: 720px) {
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--header-h) + 1.25rem);
+  }
+  .hero__title { font-size: clamp(2.9rem, 13.5vw, 4.6rem); }
+  .hero__fig--wide { display: none; }
+  .hero__fig--narrow { display: block; }
+  .hero__band { max-height: 62svh; }
+  .hero__cue { display: none; }
+  .hero__meta { grid-template-columns: 1fr; gap: 1.35rem; }
+  .hero__actions { width: 100%; }
+  .hero__actions .btn { flex: 1 1 10rem; justify-content: space-between; }
+}

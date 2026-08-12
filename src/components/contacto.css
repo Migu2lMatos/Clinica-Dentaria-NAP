@@ -1,0 +1,188 @@
+.ct { padding-block: var(--sp-6); }
+
+.ct__kicker {
+  font-size: var(--fs-4);
+  line-height: 1.02;
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  max-width: 14ch;
+}
+
+/* ── Telefone: o maior elemento accionável da página ─────────────── */
+.ct__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  font-family: var(--font-mono);
+  font-size: clamp(2.2rem, 0.6rem + 6.4vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-feature-settings: 'tnum' 1;
+  padding-bottom: 0.12em;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 2px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: color var(--dur-fast) var(--ease-out),
+              background-size var(--dur) var(--ease-reveal);
+}
+@media (hover: hover) {
+  .ct__phone { background-size: 0% 2px; background-position: 100% 100%; }
+  .ct__phone:hover, .ct__phone:focus-visible {
+    background-size: 100% 2px;
+    background-position: 0 100%;
+    color: #7fb0ff;
+  }
+}
+.ct__phone-arrow {
+  font-size: 0.42em;
+  transition: transform var(--dur) var(--ease-reveal);
+}
+.ct__phone:hover .ct__phone-arrow { transform: translateX(0.4em); }
+
+.ct__phone-note { color: var(--ink-mute); }
+
+/* Telefone e WhatsApp lado a lado: a chamada continua a ser a acção
+   primária (é o canal que a clínica de facto atende), o WhatsApp é a saída
+   para quem não liga. Nunca aparece sozinho. */
+.ct__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.5rem;
+  margin-top: 1.1rem;
+}
+
+/* ── Blocos de informação ────────────────────────────────────────── */
+.ct__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 4vw, 4rem);
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--rule);
+}
+.ct__block-title { color: var(--ink-mute); margin-bottom: 1.1rem; }
+
+/* Horário em tabela: é a informação mais consultada e tem de ler-se de
+   relance, não em prosa. */
+.ct__hours { width: 100%; border-collapse: collapse; }
+.ct__hours th {
+  text-align: left;
+  font-weight: 400;
+  font-size: var(--fs-0);
+  padding: 0.55rem 1rem 0.55rem 0;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.ct__hours td {
+  padding: 0.55rem 0;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-feature-settings: 'tnum' 1;
+}
+.ct__hours td span { display: block; }
+.ct__hours tr { border-bottom: 1px solid var(--rule); }
+.ct__hours tr:last-child { border-bottom: 0; }
+.ct__hours tr[data-closed] th,
+.ct__hours tr[data-closed] td { color: var(--ink-mute); }
+
+.ct__hours-note {
+  margin-top: 0.9rem;
+  font-size: var(--fs-0);
+  color: var(--ink-mute);
+}
+
+.ct__address { font-style: normal; font-size: var(--fs-1); line-height: 1.55; }
+.ct__maplink { display: inline-block; margin-top: 1rem; font-size: var(--fs-0); }
+.ct__coords { margin-top: 1.25rem; color: var(--ink-mute); }
+
+.ct__email {
+  font-size: var(--fs-0);
+  /* O endereço é longo; deixá-lo quebrar em vez de furar a grelha. */
+  word-break: break-word;
+}
+.ct__social { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.5rem; }
+.ct__social a { font-size: var(--fs-0); }
+
+/* ── Mapa esquemático ────────────────────────────────────────────── */
+.ct__map {
+  position: relative;
+  display: block;
+  margin-top: var(--sp-5);
+  overflow: hidden;
+  background: color-mix(in oklab, var(--paper) 70%, var(--porcelain));
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.ct__map-svg {
+  width: 100%;
+  height: clamp(13rem, 21vw, 19rem);
+  display: block;
+}
+
+.ct__map-block rect {
+  fill: color-mix(in oklab, var(--ink) 5%, transparent);
+  stroke: none;
+}
+.ct__map-minor path {
+  stroke: color-mix(in oklab, var(--ink) 22%, transparent);
+  stroke-width: 1.5;
+  fill: none;
+}
+.ct__map-major {
+  stroke: color-mix(in oklab, var(--ink) 55%, transparent);
+  stroke-width: 5;
+  fill: none;
+}
+.ct__map-street {
+  fill: var(--ink-mute);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.18em;
+}
+.ct__map-num {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  text-anchor: middle;
+}
+.ct__map-halo {
+  fill: #7fb0ff;
+  opacity: 0.18;
+  transition: opacity var(--dur) var(--ease-out);
+}
+.ct__map-ring { fill: none; stroke: #7fb0ff; stroke-width: 1.5; opacity: 0.6; }
+.ct__map-dot { fill: #7fb0ff; }
+.ct__map:hover .ct__map-halo { opacity: 0.34; }
+
+.ct__map-label {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 1rem clamp(1rem, 3vw, 1.75rem);
+  color: var(--ink-mute);
+  background: linear-gradient(transparent, color-mix(in oklab, var(--porcelain) 80%, transparent) 55%);
+}
+.ct__map-cta { color: var(--ink); }
+
+/* ══ Pontos de corte ══════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .ct__grid { grid-template-columns: 1fr 1fr; }
+  .ct__block--hours { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  /* O nome da rua já está na legenda por baixo do esquema; dentro dele, a
+     esta largura, colidia com o rótulo. */
+  .ct__map-street { display: none; }
+}
+
+@media (max-width: 600px) {
+  .ct__grid { grid-template-columns: 1fr; }
+  .ct__kicker { max-width: none; }
+  .ct__phone { gap: 0.9rem; }
+  .ct__map-label { flex-direction: column; gap: 0.3rem; }
+}

@@ -1,0 +1,110 @@
+.dir { padding-block: var(--sp-6); }
+
+.dir__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.46fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+/* A coluna do texto distribui-se por toda a altura da imagem, em vez de se
+   amontoar no topo e deixar um poço em baixo. */
+.dir__main { display: flex; flex-direction: column; }
+
+/* ── Cabeçalho: retrato + nome ────────────────────────────────────────
+   O retrato e o nome ocupam a mesma altura e assentam na mesma base. Antes
+   o retrato flutuava sozinho por cima do nome e lia-se como uma foto tipo
+   passe colada no fundo; agora são um bloco só.
+
+   `--portrait-size` é o único número a mexer se chegar um original em alta
+   resolução. Hoje está limitado pelos 108×131 px reais da origem, que o
+   pipeline entrega a 420 px — logo 200 px de exibição ainda serve 2×. */
+.dir__head {
+  --portrait-size: clamp(7rem, 13vw, 12.5rem);
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1.25rem, 2.6vw, 2.5rem);
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.dir__portrait {
+  width: var(--portrait-size);
+  flex: none;
+  background: none;
+  /* A base dissolve-se no petróleo em vez de terminar num corte duro — é
+     o que impede o retrato de parecer um autocolante. O recorte da origem
+     já é rectangular; o site não tem cantos redondos e este não é excepção. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+}
+
+.dir__head-txt { flex: 1 1 auto; min-width: 0; }
+
+.dir__byline-txt {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-bottom: clamp(0.6rem, 1.4vw, 1rem);
+}
+.dir__byline-role { color: var(--ink-mute); }
+.dir__byline-since {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--track-mono);
+  font-feature-settings: 'tnum' 1;
+  color: var(--ink-mute);
+}
+.dir__byline-since::before { content: '· '; }
+
+/* O nome continua a ser o elemento grande: o retrato apresenta-o. */
+.dir__name {
+  font-size: clamp(2.4rem, 1rem + 4.6vw, 5.4rem);
+  line-height: 0.94;
+  margin-bottom: 0;
+}
+.dir__facts { margin-top: auto; }
+
+.dir__facts {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--rule);
+}
+.dir__fact {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.dir__fact dt { color: var(--ink-mute); }
+.dir__fact dd {
+  margin: 0;
+  font-size: var(--fs-1);
+  line-height: 1.35;
+}
+.dir__fact-sub {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: var(--fs-0);
+  color: var(--ink-mute);
+}
+
+.dir__side { position: relative; }
+.dir__img { width: 100%; }
+.dir__cap {
+  margin-top: 0.85rem;
+  color: var(--ink-mute);
+}
+
+@media (max-width: 900px) {
+  .dir__grid { grid-template-columns: 1fr; }
+  .dir__name { margin-bottom: var(--sp-4); }
+  .dir__side { max-width: 24rem; }
+  .dir__fact { grid-template-columns: 7rem minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  /* Lado a lado num ecrã de 390 px deixaria ~180 px para um nome de duas
+     linhas. Empilha-se, mantendo o retrato pequeno e alinhado à esquerda. */
+  .dir__head { display: block; }
+  .dir__portrait { margin-bottom: 1.1rem; }
+  .dir__fact { grid-template-columns: 1fr; gap: 0.35rem; }
+}

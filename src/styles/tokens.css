@@ -1,0 +1,98 @@
+/* ══════════════════════════════════════════════════════════════════════
+   ESMALTE — sistema de design
+   Clínica Dentária Dr. Nuno Alves Pereira
+
+   Tese cromática: papel quente contra azul frio.
+   O branco quente (porcelana, dentina) é o corpo do site — é humano, é
+   analógico, é o oposto do branco clínico esterilizado. O azul-petróleo
+   é a precisão. Encontram-se pouco e, quando se encontram, é intencional.
+   O azul-sinal existe em fio, quase nunca em superfície.
+   ══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Cor ─────────────────────────────────────────────────────────── */
+  --ink: #0d1317;          /* preto frio, nunca #000 */
+  --ink-soft: #1c262c;
+  --ink-mute: #5c666d;
+
+  --porcelain: #f5f2ec;    /* o papel. base de quase todo o site */
+  --paper: #efeae1;
+  --dentin: #ded6c8;       /* tom areia, para painéis e réguas */
+  --dentin-deep: #c9bfae;
+
+  --petrol: #0a2e40;       /* azul profundo. secções invertidas */
+  --petrol-lt: #16536e;
+  --signal: #1c5fd0;       /* o risco azul da fachada. usar em fio */
+
+  /* Superfícies derivadas */
+  --rule: color-mix(in oklab, var(--ink) 14%, transparent);
+  --rule-strong: color-mix(in oklab, var(--ink) 30%, transparent);
+  --rule-invert: color-mix(in oklab, var(--porcelain) 20%, transparent);
+
+  /* ── Tipografia ──────────────────────────────────────────────────── */
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-sans: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* Escala fluida. O salto entre --fs-4 e --fs-6 é deliberadamente grande:
+     é onde vive o contraste editorial. Nada preenche a zona intermédia. */
+  --fs-micro: clamp(0.625rem, 0.6rem + 0.12vw, 0.7rem);
+  --fs-mono: clamp(0.6875rem, 0.66rem + 0.14vw, 0.78rem);
+  --fs-0: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --fs-1: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-2: clamp(1.25rem, 1.15rem + 0.5vw, 1.6rem);
+  --fs-3: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  --fs-4: clamp(2.4rem, 1.7rem + 3.2vw, 4.5rem);
+  --fs-5: clamp(3.2rem, 1.9rem + 6vw, 7.5rem);
+  --fs-6: clamp(4.5rem, 1.2rem + 14vw, 15rem);
+  --fs-mega: clamp(6rem, -2rem + 32vw, 30rem);
+
+  --lh-tight: 0.92;
+  --lh-display: 1.02;
+  --lh-snug: 1.22;
+  --lh-body: 1.62;
+
+  --track-mono: 0.14em;
+  --track-tight: -0.022em;
+
+  /* ── Ritmo espacial ──────────────────────────────────────────────── */
+  --gutter: clamp(1.25rem, 0.7rem + 2.6vw, 4.5rem);
+  --measure: 62ch;
+  --maxw: 96rem;
+
+  --sp-1: 0.5rem;
+  --sp-2: 1rem;
+  --sp-3: 1.75rem;
+  --sp-4: 3rem;
+  /* O ritmo vertical foi apertado depois da primeira revisão: com --sp-6 a
+     14rem, cada secção acabava em 300 px de nada. Espaço em branco só lê
+     como luxo quando é excepção — uniformemente solto lê como inacabado. */
+  --sp-5: clamp(3.25rem, 2rem + 5vw, 6.5rem);
+  --sp-6: clamp(4.5rem, 2.2rem + 7vw, 10rem);
+  --sp-7: clamp(6rem, 3rem + 12vw, 15rem);
+
+  /* ── Movimento ───────────────────────────────────────────────────── */
+  /* Uma única curva para tudo o que revela; uma segunda, mais rápida,
+     para resposta a input. Consistência de timing lê-se como acabamento. */
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 240ms;
+  --dur: 620ms;
+  --dur-slow: 1100ms;
+
+  --header-h: 4.5rem;
+}
+
+/* Secções invertidas: trocam a base sem reescrever componentes. */
+.invert {
+  --ink: #f2efe8;
+  --ink-soft: #d9d3c8;
+  --ink-mute: #8fa2ad;
+  --porcelain: #0a2e40;
+  --paper: #0d3548;
+  --dentin: #14465e;
+  --rule: color-mix(in oklab, #f2efe8 16%, transparent);
+  --rule-strong: color-mix(in oklab, #f2efe8 34%, transparent);
+  color: var(--ink);
+  background: var(--porcelain);
+}

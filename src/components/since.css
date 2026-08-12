@@ -1,0 +1,73 @@
+.since {
+  background: var(--paper);
+  padding-block: 0;
+}
+
+.since__stage {
+  min-height: 82svh;
+  display: flex;
+  align-items: center;
+  padding-block: var(--sp-5);
+}
+.since__inner { width: 100%; }
+
+/* Composição em sobreposição: o numeral atravessa a largura toda e a
+   fotografia do corredor assenta por cima do último dígito. Antes o número
+   simplesmente colidia com uma coluna de imagem — agora a colisão é o
+   desenho. */
+.since__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: end;
+}
+
+/* O mono é essencial aqui: as larguras tabulares impedem que a caixa salte
+   quando 2000 passa a 2026 durante o scrub. */
+.since__num {
+  grid-area: 1 / 1 / 2 / 3;
+  font-family: var(--font-mono);
+  font-size: min(29vw, 24rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  font-feature-settings: 'tnum' 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink);
+  margin: 0;
+}
+
+.since__img {
+  grid-area: 1 / 2 / 3 / 3;
+  z-index: 1;
+  align-self: end;
+  width: clamp(9rem, 15vw, 15rem);
+  justify-self: end;
+}
+
+.since__caption {
+  grid-area: 2 / 1 / 3 / 2;
+  max-width: 44ch;
+  margin-top: clamp(1.25rem, 3vw, 2.5rem);
+  font-size: var(--fs-1);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 860px) {
+  .since__stage { min-height: auto; padding-block: var(--sp-6); }
+  .since__body {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+  .since__num { font-size: min(30vw, 9rem); }
+  /* Só na linha 1: em desktop a imagem atravessa as duas linhas e assenta
+     sobre o numeral, mas num ecrã estreito isso punha-a por cima da
+     legenda e tornava o texto ilegível. */
+  .since__img {
+    grid-area: 1 / 2 / 2 / 3;
+    width: clamp(7rem, 26vw, 10rem);
+  }
+  .since__caption { grid-area: 2 / 1 / 3 / 3; margin-top: 1.5rem; }
+}

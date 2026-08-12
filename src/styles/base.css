@@ -1,0 +1,288 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Base, primitivas e utilitários partilhados.
+   Cada secção tem o seu próprio ficheiro CSS; aqui vive só o que é comum.
+   ══════════════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto; /* o scroll suave é do Lenis, não do browser */
+}
+
+body {
+  margin: 0;
+  background: var(--porcelain);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-1);
+  line-height: var(--lh-body);
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Trava o scroll durante o preloader sem provocar salto de layout. */
+body[data-locked='true'] { overflow: hidden; }
+
+h1, h2, h3, h4, p, figure, blockquote, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg, picture { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+::selection { background: var(--signal); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+.invert :focus-visible { outline-color: #7fb0ff; }
+
+/* ── Grão ──────────────────────────────────────────────────────────────
+   Uma camada de ruído fixa sobre tudo. Impede que as grandes superfícies
+   de porcelana leiam como "vazio de CSS" e dá-lhes matéria impressa.
+   SVG inline em data-URI: zero pedidos de rede.                        */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 400;
+  pointer-events: none;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* ── Layout ───────────────────────────────────────────────────────── */
+.shell {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--sp-6);
+}
+
+/* ── Cabeçalho de secção ──────────────────────────────────────────────
+   O índice FDI + rótulo. Repetido em todas as secções — é a espinha
+   editorial que dá ao site a sensação de documento, não de página.     */
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+  padding-bottom: 0.9rem;
+  margin-bottom: var(--sp-4);
+  border-bottom: 1px solid var(--rule);
+}
+.sec-head__code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--track-mono);
+  color: var(--signal);
+  flex: none;
+  font-feature-settings: 'tnum' 1;
+}
+.invert .sec-head__code { color: #7fb0ff; }
+.sec-head__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.sec-head__aside {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--track-mono);
+  color: var(--ink-mute);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Num ecrã estreito o rótulo da secção e a nota lateral competem pela mesma
+   linha e partem-se os dois. A nota é sempre secundária — sai. */
+@media (max-width: 560px) {
+  .sec-head { margin-bottom: var(--sp-3); }
+  .sec-head__aside { display: none; }
+}
+
+/* ── Primitivas tipográficas ──────────────────────────────────────── */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: var(--lh-display);
+  letter-spacing: var(--track-tight);
+  text-wrap: balance;
+}
+.display em { font-style: italic; }
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+}
+
+.lead {
+  font-size: var(--fs-2);
+  line-height: 1.42;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+.prose { max-width: var(--measure); text-wrap: pretty; }
+.prose p + p { margin-top: 1.1em; }
+
+/* ── Revelação por máscara ────────────────────────────────────────────
+   Usado por SplitReveal e por blocos estáticos. O elemento arranca
+   deslocado e é cortado pelo contentor: nunca há texto a "flutuar".   */
+.mask { display: block; overflow: hidden; }
+.mask > * { display: block; will-change: transform; }
+
+/* Estado inicial das revelações geridas por GSAP. A classe é retirada
+   quando o JS assume o controlo — evita FOUC se o JS falhar. */
+.js-reveal { opacity: 0; }
+.js-ready .js-reveal { opacity: 1; }
+
+/* ── Botão / CTA ──────────────────────────────────────────────────────
+   Sem raio de canto, sem sombra, sem gradiente. Uma caixa de tinta e um
+   preenchimento que sobe a partir da base no hover.                    */
+.btn {
+  --btn-fg: var(--porcelain);
+  --btn-bg: var(--ink);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.05rem 1.6rem;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--signal);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--dur) var(--ease-reveal);
+}
+.btn:hover::before, .btn:focus-visible::before { transform: scaleY(1); }
+.btn__arrow { transition: transform var(--dur) var(--ease-reveal); }
+.btn:hover .btn__arrow { transform: translateX(0.35rem); }
+
+/* Variante em contorno */
+.btn--ghost {
+  --btn-fg: var(--ink);
+  --btn-bg: transparent;
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+.btn--ghost:hover, .btn--ghost:focus-visible { --btn-fg: var(--porcelain); }
+
+/* WhatsApp: o glifo alinha-se opticamente com o texto em versalete. */
+.btn--wa { gap: 0.65rem; }
+.btn--wa svg { flex: none; margin-top: -0.1em; }
+.invert .btn--ghost { --btn-fg: var(--ink); }
+.invert .btn--ghost:hover, .invert .btn--ghost:focus-visible { --btn-fg: #fff; }
+
+/* ── Ligação com sublinhado que se redesenha ──────────────────────── */
+.ulink {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.1em;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size var(--dur) var(--ease-reveal);
+}
+@media (hover: hover) {
+  .ulink { background-size: 0% 1px; background-position: 100% 100%; }
+  .ulink:hover, .ulink:focus-visible {
+    background-size: 100% 1px;
+    background-position: 0 100%;
+  }
+}
+
+/* ── Imagem responsive com blur-up ────────────────────────────────── */
+.fig { position: relative; overflow: hidden; background: var(--dentin); }
+/* Altura decidida pelo layout, imagem a cobrir. */
+.fig--fill { width: 100%; height: 100%; }
+/* <picture> é inline por omissão, portanto `height:100%` no <img> resolvia
+   contra uma caixa de altura automática e a imagem ficava com a altura
+   intrínseca — era isto que empurrava o rodapé do hero para fora do ecrã e
+   deixava uma faixa cinzenta por baixo da fachada na galeria. */
+.fig picture { display: block; width: 100%; height: 100%; }
+.fig img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out);
+}
+.fig img.is-loaded { opacity: 1; }
+.fig__lqip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(14px) saturate(0.7);
+  transform: scale(1.08);
+}
+
+/* ── Acessibilidade ───────────────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  top: 0.75rem; left: 0.75rem;
+  z-index: 900;
+  padding: 0.7rem 1.1rem;
+  background: var(--ink);
+  color: var(--porcelain);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: var(--track-mono);
+  text-transform: uppercase;
+  transform: translateY(-160%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.skip:focus-visible { transform: none; }
+
+/* ── prefers-reduced-motion ───────────────────────────────────────────
+   Não é um "modo degradado": é uma versão estática completa. Tudo o que
+   o GSAP revelaria fica visível de origem, e as transições caem para
+   quase-instantâneas em vez de desaparecerem (o feedback mantém-se).   */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 1ms; --dur-slow: 1ms; --dur-fast: 1ms; }
+  .js-reveal { opacity: 1 !important; }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain { display: none; }
+}

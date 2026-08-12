@@ -1,0 +1,42 @@
+.mani { background: var(--porcelain); }
+
+/* A declaração ocupa quase a largura útil e é o maior corpo de texto do
+   site. Medida generosa mas ainda legível: acima de ~24 palavras por linha
+   o efeito de acender palavra a palavra perde-se. */
+.mani__statement {
+  font-size: var(--fs-4);
+  line-height: 1.14;
+  max-width: 20ch;
+  margin-bottom: var(--sp-4);
+}
+.mani__statement [data-word] {
+  color: var(--ink-mute);
+  /* A cor é animada pelo GSAP; a transição CSS ficaria a lutar com o scrub. */
+}
+
+.mani__foot {
+  display: grid;
+  grid-template-columns: minmax(0, 0.52fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--rule);
+}
+
+.mani__img { width: 100%; }
+
+.mani__aside { font-size: var(--fs-1); }
+.mani__aside-note {
+  margin-top: 1.1em;
+  color: var(--ink-mute);
+  font-size: var(--fs-0);
+}
+
+@media (max-width: 900px) {
+  .mani__statement { max-width: 16ch; }
+  .mani__foot { grid-template-columns: 1fr; align-items: start; }
+  .mani__img { max-width: 22rem; }
+}
+@media (max-width: 560px) {
+  .mani__statement { max-width: none; font-size: clamp(1.9rem, 8.6vw, 2.6rem); }
+}
