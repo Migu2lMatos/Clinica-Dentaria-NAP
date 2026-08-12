@@ -12,9 +12,18 @@
     />
     <link rel="canonical" href="https://clinicanunoalvespereira.pt/" />
 
-    <!-- O ficheiro é gerado pelo pipeline de imagem; ver scripts/process-images.mjs -->
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/media/logo.png" />
+    <!--
+      Ícones gerados a partir do logótipo real da clínica pelo pipeline de
+      imagem (ver scripts/process-images.mjs). Os tamanhos pequenos usam só
+      o dente do logótipo: o logótipo completo, com anel e duas linhas de
+      texto, é uma mancha ilegível a 16 px.
+      Sem favicon.svg — o Chrome dá-lhe precedência sobre os PNG e passaria
+      à frente do logótipo.
+    -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- A fachada é o LCP. Pré-carregar a variante que o hero vai realmente
          usar em desktop evita ~300 ms de espera pelo descobridor de recursos. -->
@@ -64,7 +73,7 @@
         "name": "Clínica Dentária Dr. Nuno Alves Pereira",
         "url": "https://clinicanunoalvespereira.pt/",
         "image": "https://clinicanunoalvespereira.pt/og.jpg",
-        "logo": "https://clinicanunoalvespereira.pt/media/logo.png",
+        "logo": "https://clinicanunoalvespereira.pt/icon-512.png",
         "telephone": "+351969159553",
         "email": "clinicadentariadrnunoalvespereira@outlook.pt",
         "foundingDate": "2000",

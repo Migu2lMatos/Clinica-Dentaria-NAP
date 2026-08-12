@@ -242,6 +242,45 @@ async function run() {
       .png({ compressionLevel: 9 })
       .toFile(path.join(OUT, 'logo.png'))
     console.log('  ✓ logo.png (disco recortado, fora do círculo transparente)')
+
+    /* ---------------------------------------------------------------- *
+     * Favicons, a partir do logótipo real.
+     *
+     * O logótipo completo não serve a 16 px: o anel, o dente e duas linhas
+     * de texto colapsam numa mancha cinzenta ilegível (verificado). Como
+     * qualquer marca faz, o ícone pequeno usa só o símbolo — o dente, que é
+     * o elemento gráfico do próprio logótipo — e o logótipo completo fica
+     * para os tamanhos grandes, onde o texto se lê.
+     * ---------------------------------------------------------------- */
+    const PUB = path.join(ROOT, 'public')
+    const disc = path.join(OUT, 'logo.png')
+
+    // Símbolo: recorte no dente. Fundo branco (o interior do disco é branco),
+    // full-bleed, porque um PNG transparente numa tab escura perde o traço.
+    for (const size of [16, 32, 48]) {
+      await sharp(disc)
+        .extract({ left: 182, top: 90, width: 158, height: 158 })
+        .resize(size, size, { kernel: 'lanczos3' })
+        .flatten({ background: '#ffffff' })
+        .png()
+        .toFile(path.join(PUB, `favicon-${size}.png`))
+    }
+
+    // Logótipo completo, centrado num quadrado branco com margem. O iOS não
+    // respeita transparência no apple-touch-icon — compõe sobre preto — daí
+    // achatar sempre em branco.
+    for (const [size, name] of [[180, 'apple-touch-icon.png'], [192, 'icon-192.png'], [512, 'icon-512.png']]) {
+      const inner = Math.round(size * 0.88)
+      const pad = Math.round((size - inner) / 2)
+      const mark = await sharp(disc).resize(inner, inner, { kernel: 'lanczos3' }).png().toBuffer()
+      await sharp({
+        create: { width: size, height: size, channels: 3, background: '#ffffff' },
+      })
+        .composite([{ input: mark, top: pad, left: pad }])
+        .png()
+        .toFile(path.join(PUB, name))
+    }
+    console.log('  ✓ favicons (símbolo a 16/32/48, logótipo completo a 180/192/512)')
   }
 
   await writeFile(
